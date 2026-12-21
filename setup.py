@@ -19,10 +19,10 @@ def get_requirements(file_path:str)->List[str]:
     return requirements
 
 setup(
-    name = 'mlproject_regression',
+    name = 'Flight_Prediction',
     version= '0.0.1',
-    author='Utkarsh Gaikwad',
-    author_email='gaikwadujg@gmail.com',
+    author='Shouvik Maity',
+    author_email='shouvikmaity1234@gmail.com',
     packages = find_packages(),
     install_requires = get_requirements('req.txt')
 )
