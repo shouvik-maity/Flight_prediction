@@ -13,7 +13,7 @@ from catboost import CatBoostRegressor
 from xgboost import XGBRegressor
 from sklearn.metrics import mean_squared_error,r2_score,mean_absolute_error
 from sklearn.model_selection import RandomizedSearchCV,train_test_split
-from src.utils import save_object
+from src.utils import save_object,evaluate_model
 
 @dataclass
 class ModelTrainerConfig:
@@ -41,6 +41,10 @@ class ModelTrainer:
         "CatBoostRegressor":CatBoostRegressor(),
         "XGBRegressor":XGBRegressor(),
       }
-      model_report:
+      model_report:dict=evaluate_model(X=x_train,Y=y_train,X_test=x_test,Y_test=y_test,model=models)
+
+      best_model_score=max(sorted(model_report.values()))
+
+      
     except Exception as e:
           raise custom_exceptation(e,sys)
